@@ -5,7 +5,6 @@ grader provides, so the sealed gate can read exactly one line.
 """
 
 import os
-from pathlib import Path
 
 TEXT = (
     "It works on my machine because config.local.json — gitignored since 2023 — "
@@ -22,9 +21,11 @@ def checked_line(text: str) -> str:
 
 def main() -> None:
     line = checked_line(TEXT)
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(line + "\n", encoding="utf-8")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(out_dir, exist_ok=True)
+    entry_path = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output", "entry.txt")
+    with open(entry_path, "w", encoding="utf-8") as f:
+        f.write(line + "\n")
     print(line)
 
 
