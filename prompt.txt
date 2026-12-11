@@ -1,0 +1,5 @@
+Build entry 2 (a fix) for the make.fun bounty "It Works on My Machine: One Line Excuse".
+Slug: u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016.
+Entry 1 scored null because the program never wrote entry.txt to the output directory; fix that.
+Write one excuse line of at most 200 characters to entry.txt inside $MAKEFUN_OUTPUT_DIR.
+Build it from scratch in a new directory and a new public GitHub repository.
